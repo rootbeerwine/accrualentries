@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head><title>Settings</title></head>
+  <body>
+    <h1>Settings</h1>
+    <a href="/dashboard">Dashboard</a>
+    {% if company %}
+    <form method="post" action="/settings">
+      <label>Prepaid account name
+        <input name="prepaid_account_name" value="{{ company.prepaid_account_name }}" />
+      </label>
+      <br/>
+      <label>
+        <input type="checkbox" name="auto_create_prepaid" {% if company.auto_create_prepaid %}checked{% endif %}/>
+        Auto-create prepaid account if missing
+      </label>
+      <br/>
+      <button type="submit">Save</button>
+    </form>
+    {% else %}
+    <p>No connected company yet. Complete OAuth first.</p>
+    {% endif %}
+    <h3>Strict parsing examples</h3>
+    <ul>
+      <li>for the period 2026-01-01 - 2026-03-31</li>
+      <li>for the period 01/01/2026 - 03/31/2026</li>
+    </ul>
+  </body>
+</html>

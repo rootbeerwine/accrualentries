@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <head><title>Accrual Dashboard</title></head>
+  <body>
+    <h1>Accrual Dashboard</h1>
+    <a href="/settings">Settings</a>
+    <table border="1" cellpadding="4" cellspacing="0">
+      <tr>
+        <th>Status</th><th>Source Type</th><th>Source ID</th><th>Txn Date</th><th>Amount</th>
+        <th>Period</th><th>Months</th><th>Prepaid Account</th><th>Line Key</th><th>Reason</th>
+      </tr>
+      {% for job in jobs %}
+      <tr>
+        <td>{{ job.status }}</td>
+        <td>{{ job.source_entity_type }}</td>
+        <td>{{ job.source_entity_id }}</td>
+        <td>{{ job.source_txn_date }}</td>
+        <td>{{ job.amount }}</td>
+        <td>{{ job.parsed_start_date }} - {{ job.parsed_end_date }}</td>
+        <td>{{ job.months_count }}</td>
+        <td>{{ job.prepaid_account_ref }}</td>
+        <td>{{ job.line_key }}</td>
+        <td>{{ job.reason }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>
